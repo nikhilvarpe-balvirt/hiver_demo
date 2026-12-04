@@ -411,3 +411,61 @@ a.btn,button.btn,.tab,.burger,.acc>button{min-height:44px}
   body{font-size:17px}
   .cards{gap:26px}
 }
+
+/* ============ usability pass 2 ============ */
+body.menu-open{overflow:hidden}
+#main:focus{outline:none}
+img.ld{opacity:0}
+img{transition:opacity .4s ease}
+.card .im,.gal button,.res img{background:linear-gradient(100deg,#eaf2f8 30%,#f6fafd 50%,#eaf2f8 70%);background-size:200% 100%;animation:shim 1.4s linear infinite}
+.card .im:has(img:not(.ld)),.gal button:has(img:not(.ld)),.res img:not(.ld){animation:none}
+@keyframes shim{to{background-position:-200% 0}}
+.fab-menu a,.dd a{min-height:44px;display:flex;align-items:center}
+.res a{min-height:64px}
+.res a:focus-visible,.card:focus-visible{outline:3px solid var(--ice-d);outline-offset:3px}
+.q input:invalid.bad,.q .bad{border-color:#b3261e;background:#fff5f4}
+.q input:focus,.q select:focus,.q textarea:focus{border-color:var(--ice-d);box-shadow:0 0 0 3px rgba(10,127,174,.18);outline:0}
+.q textarea{resize:vertical;min-height:110px}
+input[type=range]{height:32px;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{width:22px;height:22px}
+
+/* phone quick-action bar replaces the floating button */
+.mbar{display:none}
+@media(max-width:760px){
+  .fab{display:none}
+  .mbar{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(10,37,64,.1)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;font-weight:600;font-size:14.5px;color:var(--navy);background:var(--ice-soft)}
+  .mbar a.pri{background:var(--accent);color:#fff}
+  .mbar a:active{transform:scale(.97)}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .totop{bottom:calc(78px + env(safe-area-inset-bottom));left:auto;right:14px}
+}
+
+/* very small phones */
+@media(max-width:380px){
+  body{font-size:15.5px}
+  .hero.big h1{font-size:26px}
+  .btn{padding:12px 16px;font-size:14.5px}
+  .stat b{font-size:24px}
+  .mbar a{font-size:13px}
+}
+
+/* spec table stacks on narrow screens */
+@media(max-width:480px){
+  table.spec,.spec tbody,.spec tr,.spec th,.spec td{display:block;width:100%}
+  .spec th{border-bottom:0;padding-bottom:2px;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  .spec td{padding-top:2px}
+}
+
+/* landscape phones / short screens: dropdown menu always scrolls */
+@media(max-height:520px){.menu{max-height:calc(100vh - 100px)}.hero.big .wrap{padding-top:24px}}
+
+/* big touch-free screens: subtle hover only where hover exists */
+@media(hover:hover){.res a:hover{box-shadow:0 8px 20px rgba(10,37,64,.08)}}
+
+@media print{
+  .topbar,header.nav,.fab,.mbar,.totop,.progress,.lb,.dots{display:none!important}
+  .rv{opacity:1!important;transform:none!important}
+  body{padding:0;font-size:12pt}
+  a[href^="http"]:after{content:" (" attr(href) ")"}
+}

@@ -39,7 +39,7 @@
   const finder = () => `<div class="finder" id="finder"><div class="row">
     <label>Cooling load: <output id="f-tr">60 TR</output><input type="range" id="f-tri" min="1" max="400" value="60" aria-label="Cooling load in TR"></label>
     <label>Lowest outlet temperature: <output id="f-t">-5 °C</output><input type="range" id="f-ti" min="-70" max="20" value="-5" aria-label="Lowest outlet temperature in °C"></label></div>
-    <div id="f-res">${finderResults(60, -5)}</div>
+    <div id="f-res" aria-live="polite">${finderResults(60, -5)}</div>
     <div class="note">Indicative only, based on each family's published capacity and temperature range. Our engineers confirm the final selection.</div></div>`;
 
   /* ---------- pages ---------- */
@@ -163,7 +163,7 @@
   const TITLES = { about: "About us", products: "Products", parts: "Parts and Supplies", contact: "Contact", enquiry: "Enquiry", clients: "Clients" };
   const app = $("#app");
   let cleanup = [];
-  let current = null;
+  let current = null, first = true;
 
   function render() {
     const id = (location.hash || "#home").slice(1) || "home";
@@ -174,6 +174,7 @@
     app.innerHTML = prod ? product(prod) : svc ? service(svc) : (pages[id] || pages.home)();
     document.title = (prod ? prod.name : svc ? svc.name : TITLES[id] || "Industrial and Low-Temperature Brine Chillers") + " | Hiver Aircon";
     window.scrollTo(0, 0);
+    if (first) first = false; else $("#main").focus({ preventScroll: true });
     app.classList.remove("page-in"); void app.offsetWidth; app.classList.add("page-in");
     markNav(id);
     enhance();
@@ -204,15 +205,19 @@
         <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#clients">Clients</a></li><li><a href="#contact">Contact and careers</a></li><li><a href="#enquiry">Enquiry</a></li></ul></div>
       </div><div class="legal">© Hiver Aircon Pvt. Ltd. Content and images from hiver.co.in.</div></footer>
       <div class="fab"><div class="fab-menu" id="fab-menu" hidden><a href="tel:${D.PHONE_TEL}">📞 Call sales</a><a href="mailto:${D.EMAIL}">✉️ Email us</a><a href="#enquiry">📝 Enquiry form</a></div><button class="btn pri" id="fab-btn" aria-expanded="false">💬 Talk to us</button></div>
+      <div class="mbar" role="navigation" aria-label="Quick actions"><a href="tel:${D.PHONE_TEL}">📞 Call</a><a class="pri" href="#enquiry">Get a quote</a><a href="mailto:${D.EMAIL}">✉️ Email</a></div>
       <button class="totop" id="totop" aria-label="Back to top">↑</button>
       <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="x" aria-label="Close">✕</button><button class="p" aria-label="Previous">‹</button><img alt=""><button class="nx" aria-label="Next">›</button></div>`;
 
     const menu = $("#menu"), burger = $("#burger");
-    burger.onclick = () => { const o = menu.classList.toggle("open"); burger.textContent = o ? "✕" : "☰"; burger.setAttribute("aria-expanded", o); };
-    $$("[data-dd] > button").forEach(b => b.onclick = e => { const mi = b.parentElement; const was = mi.classList.contains("open"); $$("[data-dd]").forEach(x => x.classList.remove("open")); if (!was) mi.classList.add("open"); e.stopPropagation(); });
+    const closeMenu = () => { menu.classList.remove("open"); burger.textContent = "☰"; burger.setAttribute("aria-expanded", "false"); document.body.classList.remove("menu-open"); $$("[data-dd]").forEach(x => { x.classList.remove("open"); $("button", x).setAttribute("aria-expanded", "false"); }); };
+    burger.onclick = () => { const o = menu.classList.toggle("open"); burger.textContent = o ? "✕" : "☰"; burger.setAttribute("aria-expanded", o); document.body.classList.toggle("menu-open", o); };
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { closeMenu(); const fm2 = $("#fab-menu"); if (fm2 && !fm2.hidden) { fm2.hidden = true; $("#fab-btn").textContent = "💬 Talk to us"; $("#fab-btn").setAttribute("aria-expanded", "false"); } } });
+    matchMedia("(min-width:1021px)").addEventListener("change", closeMenu);
+    $$("[data-dd] > button").forEach(b => { b.setAttribute("aria-haspopup", "true"); b.setAttribute("aria-expanded", "false"); b.onclick = e => { const mi = b.parentElement; const was = mi.classList.contains("open"); $$("[data-dd]").forEach(x => { x.classList.remove("open"); $("button", x).setAttribute("aria-expanded", "false"); }); if (!was) { mi.classList.add("open"); b.setAttribute("aria-expanded", "true"); } e.stopPropagation(); }; });
     document.addEventListener("click", e => {
-      if (!e.target.closest("[data-dd]")) $$("[data-dd]").forEach(x => x.classList.remove("open"));
-      if (e.target.closest("#menu a")) { menu.classList.remove("open"); burger.textContent = "☰"; $$("[data-dd]").forEach(x => x.classList.remove("open")); }
+      if (!e.target.closest("[data-dd]")) $$("[data-dd]").forEach(x => { x.classList.remove("open"); $("button", x).setAttribute("aria-expanded", "false"); });
+      if (e.target.closest("#menu a") || (menu.classList.contains("open") && !e.target.closest("#nav"))) closeMenu();
     });
     const fm = $("#fab-menu"), fb = $("#fab-btn");
     fb.onclick = () => { fm.hidden = !fm.hidden; fb.textContent = fm.hidden ? "💬 Talk to us" : "Close"; fb.setAttribute("aria-expanded", !fm.hidden); };
@@ -285,9 +290,15 @@
       dots.forEach(d => d.style.setProperty("--dur", DUR + "ms"));
       dots.forEach(d => d.onclick = () => { go(+d.dataset.s); play(); });
       go(0); play(); cleanup.push(() => clearInterval(timer));
+      let sx = null; const box = $("#slides").parentElement;
+      box.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) { go(i + (dx < 0 ? 1 : -1)); play(); } }, { passive: true });
       document.addEventListener("visibilitychange", onVis); function onVis() { document.hidden ? clearInterval(timer) : play(); }
       cleanup.push(() => document.removeEventListener("visibilitychange", onVis));
     }
+
+    // images fade in once loaded (no pop-in)
+    $$("#app img[loading=lazy]").forEach(im => { if (im.complete) return; im.classList.add("ld"); const d = () => im.classList.remove("ld"); im.addEventListener("load", d, { once: true }); im.addEventListener("error", d, { once: true }); });
 
     // finder
     const f = $("#finder");
@@ -319,6 +330,7 @@
 
     // enquiry form
     const form = $("#enq");
+    if (form) $$("input,select,textarea", form).forEach(el => el.addEventListener("input", () => { el.classList.remove("bad"); const s = $(`[data-e=${el.name}]`, form); if (s) s.textContent = ""; }));
     if (form) form.onsubmit = e => {
       e.preventDefault();
       const v = Object.fromEntries(new FormData(form).entries()), err = {};
