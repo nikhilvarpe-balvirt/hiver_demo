@@ -475,3 +475,44 @@ input[type=range]::-webkit-slider-thumb{width:22px;height:22px}
 .tb-r i{font-style:normal;opacity:.45}
 .tb-r a{white-space:nowrap;min-height:0}
 @media(max-width:560px){.tb-r .hm{display:none}.tb-r{justify-content:center}.topbar{font-size:12.5px}}
+
+/* ============ interactivity ============ */
+/* finder quick picks */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{border:1px solid var(--line);background:#fff;color:var(--navy);font:500 12.5px Inter;padding:6px 11px;border-radius:999px;cursor:pointer;min-height:32px;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.chips button:hover{border-color:var(--ice-d);color:var(--ice-d)}
+.chips button:active{transform:scale(.95)}
+.chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.finder .row>div{min-width:0}
+/* where-you-sit bar inside each result */
+.mb{display:block;position:relative;height:6px;width:min(220px,46vw);background:var(--line);border-radius:6px;margin-top:6px}
+.mb i{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,var(--ice),var(--navy2));border-radius:6px;transition:left .3s,width .3s}
+.mb u{position:absolute;top:-4px;width:3px;height:14px;background:var(--accent);border-radius:2px;transition:left .25s var(--ease)}
+
+/* hero arrows */
+.hero.big .dots .wrap{align-items:center}
+.arrs{display:flex;gap:8px;margin-left:14px}
+.arr{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,transform .15s,box-shadow .2s;box-shadow:0 4px 12px rgba(10,37,64,.1)}
+.arr:hover{background:var(--navy);color:#fff}
+.arr:active{transform:scale(.92)}
+/* mouse parallax (desktop only; JS sets --px/--py) */
+@media(hover:hover) and (min-width:1101px){
+  .hero.big .slide{transform:translate3d(var(--px,0px),var(--py,0px),0);transition:opacity 1.2s ease,transform .5s var(--ease)}
+}
+
+/* card spotlight follows the pointer */
+.card{position:relative}
+.card:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(25,181,230,.16),transparent 65%)}
+.card:hover:before{opacity:1}
+@media(hover:none){.card:before{display:none}}
+
+/* button ripple */
+.btn .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+.btn.ghost .rip{background:rgba(10,37,64,.18)}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+
+/* nav underline grows from the pointer side + logo nudge */
+.logo:hover img{transform:scale(1.04) rotate(-1deg)}
+.logo img{transition:height .3s var(--ease),transform .3s var(--ease)}
+
+@media(max-width:760px){.arrs{margin-left:auto}.arr{width:40px;height:40px}}

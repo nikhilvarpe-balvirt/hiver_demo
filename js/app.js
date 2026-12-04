@@ -34,11 +34,13 @@
   const finderResults = (tr, temp) => {
     const m = finderMatches(tr, temp);
     return `<b style="color:var(--navy)">${m.length ? `${m.length} matching chiller famil${m.length > 1 ? "ies" : "y"}` : "No single family covers this. Talk to our engineers."}</b>
-      <div class="res">${m.map((p, i) => `<a href="#${p.id}" style="animation-delay:${i * 60}ms"><span class="l">${img(p.img, p.name)}<span><b>${esc(p.name)}</b><br><small>${p.minTR} to ${p.maxTR} TR</small></span></span><span style="color:var(--accent);font-weight:600">View →</span></a>`).join("")}</div>`;
+      <div class="res">${m.map((p, i) => `<a href="#${p.id}" style="animation-delay:${i * 60}ms"><span class="l">${img(p.img, p.name)}<span><b>${esc(p.name)}</b><br><small>${p.minTR} to ${p.maxTR} TR</small><span class="mb" aria-hidden="true"><i style="left:${p.minTR / 4}%;width:${(p.maxTR - p.minTR) / 4}%"></i><u style="left:${Math.min(tr / 4, 99)}%"></u></span></span></span><span style="color:var(--accent);font-weight:600">View →</span></a>`).join("")}</div>`;
   };
   const finder = () => `<div class="finder" id="finder"><div class="row">
-    <label>Cooling load: <output id="f-tr">60 TR</output><input type="range" id="f-tri" min="1" max="400" value="60" aria-label="Cooling load in TR"></label>
-    <label>Lowest outlet temperature: <output id="f-t">-5 °C</output><input type="range" id="f-ti" min="-70" max="20" value="-5" aria-label="Lowest outlet temperature in °C"></label></div>
+    <div><label>Cooling load: <output id="f-tr">60 TR</output><input type="range" id="f-tri" min="1" max="400" value="60" aria-label="Cooling load in TR"></label>
+      <div class="chips" data-t="f-tri" role="group" aria-label="Quick load picks">${[10, 50, 100, 250, 400].map(v => `<button type="button" data-v="${v}">${v} TR</button>`).join("")}</div></div>
+    <div><label>Lowest outlet temperature: <output id="f-t">-5 °C</output><input type="range" id="f-ti" min="-70" max="20" value="-5" aria-label="Lowest outlet temperature in °C"></label>
+      <div class="chips" data-t="f-ti" role="group" aria-label="Quick temperature picks">${[[7, "Chilled water"], [0, "Process"], [-20, "Brine"], [-40, "Deep"], [-60, "Ultra low"]].map(([v, n]) => `<button type="button" data-v="${v}">${n} ${v}°</button>`).join("")}</div></div></div>
     <div id="f-res" aria-live="polite">${finderResults(60, -5)}</div>
     <div class="note">Indicative only, based on each family's published capacity and temperature range. Our engineers confirm the final selection.</div></div>`;
 
@@ -54,7 +56,7 @@
         <a class="slide-cap rv in" style="--d:320ms" id="slide-cap" href="#${D.HERO[0].link}"><span class="t">${esc(D.HERO[0].title)}</span><span class="go">Read more</span></a>
         <div class="badges rv in" style="--d:400ms"><span class="badge">Est. 2013</span><span class="badge">Mumbai HQ · Nashik factory</span><span class="badge">Rental across India</span></div>
       </div>
-      <div class="dots"><div class="wrap" id="dots">${D.HERO.map((h, i) => `<button class="dot" data-s="${i}" aria-label="Slide ${i + 1}"><i></i></button>`).join("")}</div></div>
+      <div class="dots"><div class="wrap" id="dots">${D.HERO.map((h, i) => `<button class="dot" data-s="${i}" aria-label="Slide ${i + 1}"><i></i></button>`).join("")}<span class="arrs"><button class="arr" data-a="-1" aria-label="Previous slide">‹</button><button class="arr" data-a="1" aria-label="Next slide">›</button></span></div></div>
     </section>
     <div class="stats"><div class="wrap"><div class="grid rv">
       <div class="stat"><b>1–400</b><span>Tons of refrigeration (TR) range</span></div>
@@ -224,6 +226,16 @@
     fm.onclick = () => { fm.hidden = true; fb.textContent = "💬 Talk to us"; };
     $("#totop").onclick = () => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
 
+    if (matchMedia("(hover:hover)").matches && !reduced) {
+      document.addEventListener("pointermove", e => { const c = e.target.closest && e.target.closest(".card"); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); }, { passive: true });
+    }
+    document.addEventListener("pointerdown", e => {
+      const b = e.target.closest && e.target.closest(".btn"); if (!b || reduced) return;
+      const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, sp = document.createElement("span");
+      sp.className = "rip"; sp.style.cssText = "width:" + d + "px;height:" + d + "px;left:" + (e.clientX - r.left - d / 2) + "px;top:" + (e.clientY - r.top - d / 2) + "px";
+      b.appendChild(sp); setTimeout(() => sp.remove(), 650);
+    });
+
     let tick = false;
     const onScroll = () => {
       if (tick) return; tick = true;
@@ -289,6 +301,14 @@
       const play = () => { clearInterval(timer); if (!reduced) timer = setInterval(() => go(i + 1), DUR); };
       dots.forEach(d => d.style.setProperty("--dur", DUR + "ms"));
       dots.forEach(d => d.onclick = () => { go(+d.dataset.s); play(); });
+      $$("#dots .arr").forEach(b => b.onclick = () => { go(i + +b.dataset.a); play(); });
+      const heroEl = $("#slides").parentElement;
+      if (matchMedia("(hover:hover) and (min-width:1101px)").matches && !reduced) {
+        heroEl.addEventListener("pointermove", e => { const r = heroEl.getBoundingClientRect(); heroEl.style.setProperty("--px", ((e.clientX - r.left) / r.width - .5) * -26 + "px"); heroEl.style.setProperty("--py", ((e.clientY - r.top) / r.height - .5) * -14 + "px"); });
+        heroEl.addEventListener("pointerleave", () => { heroEl.style.setProperty("--px", "0px"); heroEl.style.setProperty("--py", "0px"); });
+      }
+      document.addEventListener("keydown", kb); function kb(e) { if (e.target.closest("input,textarea,select")) return; if (e.key === "ArrowRight" && scrollY < 400) { go(i + 1); play(); } if (e.key === "ArrowLeft" && scrollY < 400) { go(i - 1); play(); } }
+      cleanup.push(() => document.removeEventListener("keydown", kb));
       go(0); play(); cleanup.push(() => clearInterval(timer));
       let sx = null; const box = $("#slides").parentElement;
       box.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
@@ -306,6 +326,12 @@
       const tr = $("#f-tri", f), t = $("#f-ti", f);
       const upd = () => { $("#f-tr", f).textContent = tr.value + " TR"; $("#f-t", f).textContent = t.value + " °C"; $("#f-res", f).innerHTML = finderResults(+tr.value, +t.value); };
       tr.oninput = t.oninput = upd;
+      $$(".chips button", f).forEach(b => b.onclick = () => {
+        const el = $("#" + b.parentElement.dataset.t, f); el.value = b.dataset.v; upd();
+        $$("button", b.parentElement).forEach(x => x.classList.toggle("on", x === b));
+      });
+      const clr = e => $$(".chips button.on", f).forEach(x => { if ($("#" + x.parentElement.dataset.t, f) === e.target) x.classList.remove("on"); });
+      tr.addEventListener("input", clr); t.addEventListener("input", clr);
     }
 
     // product load check
