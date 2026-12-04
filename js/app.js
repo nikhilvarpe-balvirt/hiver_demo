@@ -149,7 +149,7 @@
   pages.enquiry = () => `${hero({ title: "Enquiry", lead: "Tell us what you need to cool. Our team replies with a recommendation and a quote.", crumbs: [["Enquiry"]] })}
     <section class="sec"><div class="wrap two" style="align-items:start"><div class="rv left"><div class="eyebrow">What to include</div><h2>The more detail, the faster the quote</h2>
       <ul class="checks"><li>Cooling load in TR or kW</li><li>Lowest outlet temperature and fluid (water, MEG or methanol brine)</li><li>Air-cooled or water-cooled preference</li><li>Site location and any datasheet or drawing you can attach to the email</li></ul>
-      <div class="cbox" style="margin-top:24px"><h3>Prefer to call?</h3><p><a href="tel:${D.PHONE_TEL}">${D.PHONE}</a> · <a href="mailto:${D.EMAIL}">${D.EMAIL}</a></p></div></div>
+      <div class="cbox" style="margin-top:24px"><h3>Prefer to call?</h3><p><a href="tel:${D.PHONE_TEL}">${D.PHONE}</a> · <a href="tel:${D.PHONE2_TEL}">${D.PHONE2}</a><br><a href="mailto:${D.EMAIL}">${D.EMAIL}</a></p></div></div>
     <div class="rv right" id="formbox"><form class="q" id="enq" novalidate>
       <div class="r2"><label>Company name *<input name="company" autocomplete="organization"><span class="err" data-e="company"></span></label><label>Contact person *<input name="person" autocomplete="name"><span class="err" data-e="person"></span></label></div>
       <label>Address / city / location *<input name="address" autocomplete="street-address"><span class="err" data-e="address"></span></label>
@@ -183,7 +183,7 @@
   /* ---------- header / footer ---------- */
   function chrome() {
     $("#chrome-top").innerHTML = `
-      <div class="topbar"><div class="wrap"><span><b>Industrial process and low-temperature brine chillers, made in Nashik</b></span><span><a href="tel:${D.PHONE_TEL}">${D.PHONE}</a> &nbsp;|&nbsp; <a href="mailto:${D.EMAIL}">${D.EMAIL}</a></span></div></div>
+      <div class="topbar"><div class="wrap"><span><b>Industrial process and low-temperature brine chillers, made in Nashik</b></span><span class="tb-r"><a href="tel:${D.PHONE_TEL}">${D.PHONE}</a><i>|</i><a href="tel:${D.PHONE2_TEL}">${D.PHONE2}</a><i class="hm">|</i><a class="hm" href="mailto:${D.EMAIL}">${D.EMAIL}</a></span></div></div>
       <header class="nav" id="nav"><div class="wrap">
         <a class="logo" href="#home" aria-label="Hiver Aircon home"><img src="images/hiver-logo.jpg" alt="Hiver" width="125" height="46"></a>
         <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
@@ -199,12 +199,12 @@
         </nav></div></header>`;
     $("#chrome-bottom").innerHTML = `
       <footer><div class="wrap">
-        <div><a class="flogo" href="#home"><img src="images/hiver-logo.jpg" alt="Hiver"></a><p>HIVER Aircon Pvt. Ltd.<br>ISO 9001:2015 certified. Chillers, service, spares and rental.<br><a href="mailto:${D.EMAIL}">${D.EMAIL}</a><br><a href="tel:${D.PHONE_TEL}">${D.PHONE}</a></p></div>
+        <div><a class="flogo" href="#home"><img src="images/hiver-logo.jpg" alt="Hiver"></a><p>HIVER Aircon Pvt. Ltd.<br>ISO 9001:2015 certified. Chillers, service, spares and rental.<br><a href="mailto:${D.EMAIL}">${D.EMAIL}</a><br><a href="tel:${D.PHONE_TEL}">${D.PHONE}</a><br><a href="tel:${D.PHONE2_TEL}">${D.PHONE2}</a></p></div>
         <div><h4>Products</h4><ul>${D.PRODUCTS.map(p => `<li><a href="#${p.id}">${p.name}</a></li>`).join("")}</ul></div>
         <div><h4>Services</h4><ul>${D.SERVICES.map(s => `<li><a href="#${s.id}">${s.name}</a></li>`).join("")}<li><a href="#parts">Parts and Supplies</a></li></ul></div>
         <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#clients">Clients</a></li><li><a href="#contact">Contact and careers</a></li><li><a href="#enquiry">Enquiry</a></li></ul></div>
       </div><div class="legal">© Hiver Aircon Pvt. Ltd. Content and images from hiver.co.in.</div></footer>
-      <div class="fab"><div class="fab-menu" id="fab-menu" hidden><a href="tel:${D.PHONE_TEL}">📞 Call sales</a><a href="mailto:${D.EMAIL}">✉️ Email us</a><a href="#enquiry">📝 Enquiry form</a></div><button class="btn pri" id="fab-btn" aria-expanded="false">💬 Talk to us</button></div>
+      <div class="fab"><div class="fab-menu" id="fab-menu" hidden><a href="tel:${D.PHONE_TEL}">📞 ${D.PHONE}</a><a href="tel:${D.PHONE2_TEL}">📞 ${D.PHONE2}</a><a href="mailto:${D.EMAIL}">✉️ Email us</a><a href="#enquiry">📝 Enquiry form</a></div><button class="btn pri" id="fab-btn" aria-expanded="false">💬 Talk to us</button></div>
       <div class="mbar" role="navigation" aria-label="Quick actions"><a href="tel:${D.PHONE_TEL}">📞 Call</a><a class="pri" href="#enquiry">Get a quote</a><a href="mailto:${D.EMAIL}">✉️ Email</a></div>
       <button class="totop" id="totop" aria-label="Back to top">↑</button>
       <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="x" aria-label="Close">✕</button><button class="p" aria-label="Previous">‹</button><img alt=""><button class="nx" aria-label="Next">›</button></div>`;
@@ -344,7 +344,7 @@
       location.href = `mailto:${D.EMAIL}?subject=${encodeURIComponent("Chiller enquiry from " + v.company)}&body=${encodeURIComponent(body)}`;
       const box = $("#formbox"); box.innerHTML = "";
       const ok = document.createElement("div"); ok.className = "ok";
-      ok.innerHTML = "<b>Almost done.</b> "; ok.append(`Thanks, ${v.person}. Your email app should now open with the enquiry ready to send. If it did not, write to ${D.EMAIL} or call ${D.PHONE}.`);
+      ok.innerHTML = "<b>Almost done.</b> "; ok.append(`Thanks, ${v.person}. Your email app should now open with the enquiry ready to send. If it did not, write to ${D.EMAIL} or call ${D.PHONE} / ${D.PHONE2}.`);
       box.append(ok);
     };
   }

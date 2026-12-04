@@ -469,3 +469,9 @@ input[type=range]::-webkit-slider-thumb{width:22px;height:22px}
   body{padding:0;font-size:12pt}
   a[href^="http"]:after{content:" (" attr(href) ")"}
 }
+
+/* top bar: two phone numbers + email */
+.tb-r{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.tb-r i{font-style:normal;opacity:.45}
+.tb-r a{white-space:nowrap;min-height:0}
+@media(max-width:560px){.tb-r .hm{display:none}.tb-r{justify-content:center}.topbar{font-size:12.5px}}

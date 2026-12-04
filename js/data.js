@@ -3,6 +3,8 @@
 window.HIVER = (function () {
   const PHONE = "+91 97731 59000";
   const PHONE_TEL = "+919773159000";
+  const PHONE2 = "+91 73049 88179";
+  const PHONE2_TEL = "+917304988179";
   const EMAIL = "sales@hiver.co.in";
 
   const APPS = [
@@ -138,5 +140,5 @@ window.HIVER = (function () {
 
   const COUNTRIES = ["India", "Bangladesh", "Bhutan", "Nepal", "Sri Lanka", "United Arab Emirates", "Saudi Arabia", "Oman", "Kenya", "Other"];
 
-  return { PHONE, PHONE_TEL, EMAIL, APPS, PRODUCTS, SERVICES, PILLARS, DIVS, HERO, CLIENTS, PARTS_GALLERY, COUNTRIES };
+  return { PHONE, PHONE_TEL, PHONE2, PHONE2_TEL, EMAIL, APPS, PRODUCTS, SERVICES, PILLARS, DIVS, HERO, CLIENTS, PARTS_GALLERY, COUNTRIES };
 })();
