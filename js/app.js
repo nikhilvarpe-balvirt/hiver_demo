@@ -33,7 +33,7 @@
   const finderMatches = (tr, temp) => D.PRODUCTS.filter(p => tr >= p.minTR && tr <= p.maxTR && temp >= p.minC && temp <= p.maxC);
   const finderResults = (tr, temp) => {
     const m = finderMatches(tr, temp);
-    return `<b style="color:var(--navy)">${m.length ? `${m.length} matching chiller famil${m.length > 1 ? "ies" : "y"}` : "No single family covers this. Talk to our engineers."}</b>
+    return `<b style="color:var(--head)">${m.length ? `${m.length} matching chiller famil${m.length > 1 ? "ies" : "y"}` : "No single family covers this. Talk to our engineers."}</b>
       <div class="res">${m.map((p, i) => `<a href="#${p.id}" style="animation-delay:${i * 60}ms"><span class="l">${img(p.img, p.name)}<span><b>${esc(p.name)}</b><br><small>${p.minTR} to ${p.maxTR} TR</small><span class="mb" aria-hidden="true"><i style="left:${p.minTR / 4}%;width:${(p.maxTR - p.minTR) / 4}%"></i><u style="left:${Math.min(tr / 4, 99)}%"></u></span></span></span><span style="color:var(--accent);font-weight:600">View →</span></a>`).join("")}</div>`;
   };
   const finder = () => `<div class="finder" id="finder"><div class="row">
@@ -106,12 +106,12 @@
         <tr><th>Construction</th><td>${esc(p.build)}</td></tr>
         ${p.series.map(s => `<tr><th>${s[0]} series</th><td>${s[1]}</td></tr>`).join("")}</tbody></table></div>
       <div class="rv"><div class="box" style="margin-top:22px" id="loadchk" data-min="${p.minTR}" data-max="${p.maxTR}"><h3>Does this range cover your load?</h3>
-        <label style="font-size:14px;font-weight:600;color:var(--navy);display:block">Load: <span id="lc-v">${mid}</span> TR <input type="range" id="lc-r" min="1" max="400" value="${mid}"></label>
+        <label style="font-size:14px;font-weight:600;color:var(--head);display:block">Load: <span id="lc-v">${mid}</span> TR <input type="range" id="lc-r" min="1" max="400" value="${mid}"></label>
         <div class="rangebar"><i style="left:${p.minTR / 4}%;width:${(p.maxTR - p.minTR) / 4}%"></i><u id="lc-u" style="left:calc(${mid / 4}% - 2px)"></u></div>
         <p id="lc-m" style="font-size:14px;margin-top:10px"></p></div></div>
-      <div class="rv"><h2 style="font-size:24px;color:var(--navy);margin:30px 0 12px">Key features</h2><ul class="checks">${p.feats.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>
-      ${p.gallery.length ? `<div class="rv"><h2 style="font-size:24px;color:var(--navy);margin:30px 0 12px">Gallery</h2>${gallery(p.gallery, p.name)}</div>` : ""}
-      <div class="rv"><h2 style="font-size:24px;color:var(--navy);margin:30px 0 12px">Applications</h2><div>${D.APPS.map(a => `<span class="pill">${a[1]} ${esc(a[0])}</span>`).join("")}</div></div>
+      <div class="rv"><h2 style="font-size:24px;color:var(--head);margin:30px 0 12px">Key features</h2><ul class="checks">${p.feats.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>
+      ${p.gallery.length ? `<div class="rv"><h2 style="font-size:24px;color:var(--head);margin:30px 0 12px">Gallery</h2>${gallery(p.gallery, p.name)}</div>` : ""}
+      <div class="rv"><h2 style="font-size:24px;color:var(--head);margin:30px 0 12px">Applications</h2><div>${D.APPS.map(a => `<span class="pill">${a[1]} ${esc(a[0])}</span>`).join("")}</div></div>
     </div>
     <aside class="side"><div class="box dark"><h3>Get a quote</h3><p>Tell us your load, temperature and location for ${esc(p.name.toLowerCase())}.</p><a class="btn pri block" href="#enquiry">Request a quote</a></div>
       <div class="box"><h3>Other chillers</h3><ul>${D.PRODUCTS.filter(x => x.id !== p.id).map(o => `<li><a href="#${o.id}">${esc(o.name)}</a></li>`).join("")}</ul></div></aside></div></section>`;
@@ -198,7 +198,7 @@
       <div class="topbar"><div class="wrap"><span><b>Industrial process and low-temperature brine chillers, made in Nashik</b></span><span class="tb-r"><a href="tel:${D.PHONE_TEL}">${D.PHONE}</a><i>|</i><a href="tel:${D.PHONE2_TEL}">${D.PHONE2}</a><i class="hm">|</i><a class="hm" href="mailto:${D.EMAIL}">${D.EMAIL}</a></span></div></div>
       <header class="nav" id="nav"><div class="wrap">
         <a class="logo" href="#home" aria-label="Hiver Aircon home"><img src="images/hiver-logo.jpg" alt="Hiver" width="125" height="46"></a>
-        <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+        <div class="tools"><button class="theme" id="theme" type="button" aria-label="Switch to dark mode" aria-pressed="false">🌙</button><button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button></div>
         <nav class="menu" id="menu">
           <div class="mi"><a href="#home" data-r="home">Home</a></div>
           <div class="mi"><a href="#about" data-r="about">About us</a></div>
@@ -220,6 +220,14 @@
       <div class="mbar" role="navigation" aria-label="Quick actions"><a href="tel:${D.PHONE_TEL}">📞 Call</a><a class="pri" href="#enquiry">Get a quote</a><a href="mailto:${D.EMAIL}">✉️ Email</a></div>
       <button class="totop" id="totop" aria-label="Back to top">↑</button>
       <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="x" aria-label="Close">✕</button><button class="p" aria-label="Previous">‹</button><img alt=""><button class="nx" aria-label="Next">›</button></div>`;
+
+    // light / dark mode (remembers the choice, follows the device until then)
+    const htmlEl = document.documentElement, tbtn = $("#theme"), meta = document.querySelector("meta[name=theme-color]");
+    const saved = () => { try { return localStorage.getItem("hiver-theme"); } catch (e) { return null; } };
+    const applyTheme = t => { htmlEl.dataset.theme = t; tbtn.textContent = t === "dark" ? "☀️" : "🌙"; tbtn.setAttribute("aria-pressed", t === "dark"); tbtn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode"); if (meta) meta.content = t === "dark" ? "#071d35" : "#0b2a4a"; };
+    applyTheme(htmlEl.dataset.theme === "dark" ? "dark" : "light");
+    tbtn.onclick = () => { const t = htmlEl.dataset.theme === "dark" ? "light" : "dark"; htmlEl.classList.add("theme-anim"); applyTheme(t); try { localStorage.setItem("hiver-theme", t); } catch (e) { } setTimeout(() => htmlEl.classList.remove("theme-anim"), 450); };
+    matchMedia("(prefers-color-scheme:dark)").addEventListener("change", e => { if (!saved()) applyTheme(e.matches ? "dark" : "light"); });
 
     const menu = $("#menu"), burger = $("#burger");
     const closeMenu = () => { menu.classList.remove("open"); burger.textContent = "☰"; burger.setAttribute("aria-expanded", "false"); document.body.classList.remove("menu-open"); $$("[data-dd]").forEach(x => { x.classList.remove("open"); $("button", x).setAttribute("aria-expanded", "false"); }); };
@@ -357,7 +365,7 @@
     if (lc) {
       const r = $("#lc-r"), min = +lc.dataset.min, max = +lc.dataset.max;
       const upd = () => { const v = +r.value, ok = v >= min && v <= max; $("#lc-v").textContent = v; $("#lc-u").style.left = `calc(${v / 4}% - 2px)`;
-        const m = $("#lc-m"); m.style.color = ok ? "#17653a" : "#8a4a12"; m.textContent = ok ? `Yes, this range covers ${v} TR.` : "Outside this range. See the other families, or ask us about multiple units."; };
+        const m = $("#lc-m"); m.style.color = ok ? "var(--ok)" : "var(--warn)"; m.textContent = ok ? `Yes, this range covers ${v} TR.` : "Outside this range. See the other families, or ask us about multiple units."; };
       r.oninput = upd; upd();
     }
 
