@@ -516,3 +516,31 @@ input[type=range]::-webkit-slider-thumb{width:22px;height:22px}
 .logo img{transition:height .3s var(--ease),transform .3s var(--ease)}
 
 @media(max-width:760px){.arrs{margin-left:auto}.arr{width:40px;height:40px}}
+
+/* ============ floating glass pill navbar ============ */
+html{scroll-padding-top:104px}
+.side{top:104px}
+header.nav{background:transparent;backdrop-filter:none;border-bottom:0;padding:10px clamp(10px,2vw,28px) 4px;box-shadow:none}
+header.nav.stuck{box-shadow:none}
+.nav .wrap{max-width:1800px;height:60px;padding:0 10px 0 clamp(16px,2vw,26px);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.9);border-radius:999px;box-shadow:0 10px 30px rgba(10,37,64,.13);transition:height .3s var(--ease),box-shadow .3s,background .3s}
+.nav.stuck .wrap{height:54px;background:rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(10,37,64,.2)}
+.logo img{height:38px}
+.nav.stuck .logo img{height:33px}
+.dd:before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.dd{margin-top:8px;border-radius:16px}
+
+@media(min-width:1021px){
+  .menu{background:var(--ice-soft);border-radius:999px;padding:4px;gap:2px}
+  .mi>a,.mi>button{border-radius:999px;padding:8px 15px;min-height:38px;display:flex;align-items:center;transition:background .2s,color .2s}
+  .mi>a:after,.mi>button:after{display:none}
+  .mi>a:hover,.mi>button:hover{background:#fff}
+  .mi>a.on,.mi>button.on{background:var(--navy);color:#fff;font-weight:600}
+  .menu .btn{margin-left:4px;border-radius:999px;padding:9px 20px;min-height:38px}
+  .dd{top:calc(100% + 4px)}
+}
+@media(max-width:1020px){
+  header.nav{padding-bottom:0}
+  .burger{border-radius:50%;width:42px;height:42px;background:var(--ice-soft);border:0}
+  .menu{top:calc(100% + 8px);left:clamp(10px,2vw,28px);right:clamp(10px,2vw,28px);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px rgba(10,37,64,.2);padding:10px 12px 14px;max-height:calc(100vh - 120px)}
+  .mi>a,.mi>button{border-radius:12px}
+}
