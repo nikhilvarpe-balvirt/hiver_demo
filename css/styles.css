@@ -630,3 +630,22 @@ html.theme-anim *{transition:background-color .35s,color .35s,border-color .35s,
 
 :root{--ok:#17653a;--warn:#8a4a12}
 [data-theme=dark]{--ok:#7fe0a8;--warn:#f5c999}
+
+/* desktop hero: lift the machine so it sits fully above the fold at 100% zoom */
+@media(min-width:1101px){
+  .hero.big .wrap{padding-bottom:165px}
+  .hero.big .slide img{bottom:58px;height:min(82%,36vw)}
+  .dots{bottom:60px}
+}
+
+/* desktop hero (final): anchor the machine to the top of its area and size it to the screen height,
+   so it always sits fully inside the first screen at 100% zoom */
+@media(min-width:1101px){
+  .hero.big .slides{
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 26%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 90%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 26%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 90%,transparent)}
+  .hero.big .slide img{top:18px;bottom:auto;height:max(320px,min(82%,36vw,calc(100svh - 215px)))}
+}
+@media(min-width:1101px){
+  .hero.big .slide img{-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+}
