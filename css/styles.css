@@ -318,3 +318,96 @@ h2{font-size:clamp(26px,3.2vw,38px)}
 .nav a{font-weight:500;letter-spacing:-.005em}
 .btn{letter-spacing:-.005em}
 ::selection{background:var(--ice);color:#fff}
+
+/* ============ colour refresh (WCAG AA contrast) ============ */
+:root{
+  --navy:#0a2540;--navy2:#103a63;
+  --ice:#19b5e6;            /* decorative: fills, borders, glows */
+  --ice-d:#0a7fae;          /* text-safe blue (5:1 on white) */
+  --ice-soft:#e8f6fc;
+  --ink:#12263a;--mute:#455a70;--line:#d8e4ee;--bg:#f3f8fc;
+  --accent:#d1490c;--accent-d:#b33b07;   /* orange now passes 4.5:1 with white text */
+}
+:focus-visible{outline-color:var(--ice-d)}
+.eyebrow{color:var(--ice-d)}
+.hero.big .eyebrow{color:var(--accent)}
+.hero.big h1 em{background:linear-gradient(90deg,#0a6a99,#12a0d4);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.card .n{color:var(--ice-d)}
+.checks li:before{color:var(--ice-d);background:var(--ice-soft)}
+.btn.pri{background:var(--accent);box-shadow:0 6px 18px rgba(209,73,12,.28)}
+.btn.pri:hover{background:var(--accent-d);box-shadow:0 10px 24px rgba(209,73,12,.36)}
+.card .more,.cbox a:hover{color:var(--accent)}
+.card:hover{border-color:var(--ice-d)}
+.mi>a:after,.mi>button:after{background:var(--accent)}
+.mi>a.on,.mi>button.on{color:var(--accent-d)}
+.dd a:hover,.dd a.on{color:var(--navy);background:var(--ice-soft)}
+.hero.sm{background:linear-gradient(135deg,#071d35 0%,var(--navy2) 65%,#14608f 100%)}
+.hero p.lead{color:#dbeaf6}
+.crumb{color:#b4d0e5}
+.vision .eyebrow,.hero.sm .eyebrow,.cta-band .eyebrow{color:#7fdcf7}
+.vq em,.hero.sm h1 em{color:#7fdcf7}
+.note{background:#fff6ec;border-color:#f6cfa6;color:#7a3d08}
+.tab.on{background:var(--navy);border-color:var(--navy)}
+.pill{background:var(--ice-soft);color:var(--navy)}
+.pill:hover{background:var(--navy);color:#fff}
+.topbar{background:#071d35;color:#d3e5f4}
+footer{background:#061729;color:#a9c0d4}
+.legal{color:#8fa9c0}
+input[type=range]{accent-color:var(--accent)}
+.stat b{background:linear-gradient(135deg,var(--navy),#14608f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+
+/* ============ responsive + usability ============ */
+html{-webkit-text-size-adjust:100%}
+.wrap{padding-left:clamp(16px,4vw,56px);padding-right:clamp(16px,4vw,56px)}
+footer .wrap{padding-top:48px;padding-bottom:48px}
+section.sec{padding:clamp(48px,7vw,84px) 0}
+@media(hover:none){
+  .card:hover,.gal button:hover,.res a:hover,.cbox:hover,.pill:hover,.btn.pri:hover{transform:none}
+  .photo:hover img,.card:hover .im img{transform:none}
+}
+.btn:active{transform:scale(.97)}
+.card:active{transform:scale(.985)}
+a.btn,button.btn,.tab,.burger,.acc>button{min-height:44px}
+.dot{overflow:visible;height:6px}
+.dot:before{content:"";position:absolute;inset:-16px -3px}
+.dot i{border-radius:6px}
+.mi>a,.mi>button{min-height:40px}
+
+@media(max-width:1020px){
+  .mi>a,.mi>button{padding:13px 12px;font-size:16px;width:100%;text-align:left}
+  .mi>a:after,.mi>button:after{display:none}
+  .mi>a.on,.mi>button.on{background:var(--ice-soft)}
+  .dd a{padding:12px;font-size:15px}
+  .menu .btn{width:100%}
+}
+@media(max-width:760px){
+  .topbar .wrap{justify-content:center;text-align:center}
+  .topbar .wrap>span:first-child{display:none}
+  .hero.big h1{font-size:clamp(28px,8vw,38px)}
+  .hero .cta .btn{flex:1 1 150px}
+  .slide-cap{border-radius:16px;align-items:center}
+  .cta-band{padding:26px;text-align:left}
+  .cta-band .btn{width:100%}
+  .finder{padding:20px}
+  .res a{padding:10px 12px}
+  .res img{width:52px;height:40px}
+  .res .l{gap:10px}
+  .spec th,.spec td{padding:11px 12px;font-size:14.5px}
+  .spec th{width:42%}
+  .track div{width:120px;height:72px}
+  .panel{padding:20px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px 6px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{white-space:nowrap;flex:none}
+}
+@media(max-width:560px){
+  .q input,.q select,.q textarea{font-size:16px}  /* stops iOS zoom on focus */
+  form.q{padding:20px}
+  .fab .btn{padding:11px 16px}
+  .gal{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+  .lb{padding:12px}.lb .p{left:8px}.lb .nx{right:8px}
+}
+@media(min-width:1500px){
+  body{font-size:17px}
+  .cards{gap:26px}
+}
