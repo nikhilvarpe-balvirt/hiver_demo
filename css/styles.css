@@ -294,3 +294,16 @@ footer .flogo img{height:36px}
     -webkit-mask-composite:source-in;mask-composite:intersect}
   .hero.big .slide img{top:auto;bottom:0;right:0;width:100%;height:82%;object-position:90% center;transform-origin:center bottom}
 }
+
+/* tablet + mobile: stack the hero photo under the text so they never overlap */
+@media(max-width:1100px){
+  .hero.big{flex-direction:column;min-height:0;background:linear-gradient(180deg,#e9f4fb,#fff)}
+  .hero.big:after{display:none}
+  .hero.big .wrap{order:1;padding-top:40px;padding-bottom:20px}
+  .hero.big h1,.hero.big p.lead{max-width:none}
+  .hero.big .slides{order:2;position:relative;top:auto;bottom:auto;left:auto;right:auto;width:100%;height:clamp(230px,56vw,440px);transform:none;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 14%);mask-image:linear-gradient(180deg,transparent,#000 14%);-webkit-mask-composite:source-over;mask-composite:add}
+  .hero.big .slide img{top:0;bottom:auto;right:0;left:0;width:100%;height:100%;object-fit:cover;object-position:78% center;transform-origin:center}
+  .hero.big .dots{bottom:52px}
+  .hero.big{padding-bottom:40px}
+}
