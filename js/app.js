@@ -138,6 +138,16 @@
   pages.clients = () => `${hero({ title: "Our clients", lead: "Companies that run Hiver equipment.", crumbs: [["Clients"]] })}
     <section class="sec"><div class="wrap"><div class="cgrid stagger">${D.CLIENTS.map(c => `<div class="rv">${img(c, "Client logo")}</div>`).join("")}</div></div></section>${band()}`;
 
+  const LOCS = [
+    { id: "mumbai", name: "Corporate office · Mumbai", addr: "Unit No. D1406, 14th Floor, Raheja Residency, Dindoshi, Opp Film City Road, Gen A K Vaidya Marg, Near Infiniti IT Park, Malad East, Mumbai 400 097", q: "Raheja Residency, Dindoshi, Malad East, Mumbai 400097" },
+    { id: "nashik", name: "Factory · Nashik", addr: "Gat No. 135, Shivaji Nagar (Malwadi), Gonde Five Star Industrial MIDC Zone, Near Samruddhi Mahamarg IC 21, Tal. Sinnar, Dist. Nashik 422103, Maharashtra", q: "Gonde Five Star Industrial MIDC, Sinnar, Nashik 422103" }
+  ];
+  const mapSrc = l => "https://www.google.com/maps?q=" + encodeURIComponent(l.q) + "&output=embed";
+  const dirHref = l => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(l.q);
+  const findUs = () => `<section class="sec alt"><div class="wrap"><div class="rv"><div class="eyebrow">Find us</div><h2>Visit our office or factory</h2><p class="sub">Choose a location to see it on the map, or open directions in Google Maps.</p></div>
+    <div class="findus rv"><div class="locs" role="tablist" aria-label="Locations">${LOCS.map((l, i) => `<div class="loc${i ? "" : " on"}" data-loc="${i}" role="tab" tabindex="0" aria-selected="${i === 0}"><h3>${esc(l.name)}</h3><p>${esc(l.addr)}</p><a class="dir" href="${dirHref(l)}" target="_blank" rel="noopener">Get directions →</a></div>`).join("")}</div>
+    <div class="mapbox"><iframe id="map" title="Map of ${esc(LOCS[0].name)}" src="${mapSrc(LOCS[0])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="mapnote">Map needs an internet connection. <a id="map-open" href="${dirHref(LOCS[0])}" target="_blank" rel="noopener">Open in Google Maps</a></div></div></div></div></section>`;
+
   pages.contact = () => `${hero({ title: "Contact us", lead: "Reach the right team directly.", crumbs: [["Contact"]] })}
     <section class="sec"><div class="wrap"><div class="cards c2 stagger">
       <div class="cbox"><h3>Corporate office</h3><p>Hiver Aircon Private Limited<br>Unit No. D1406, 14th Floor, Raheja Residency, Dindoshi, Opp Film City Road, Gen A K Vaidya Marg, Near Infiniti IT Park, Malad East, Mumbai 400 097</p></div>
@@ -146,7 +156,7 @@
       <div class="cbox"><h3>Gujarat region</h3><p><b>Mr. Kartik Khatri</b>, Head Sales and Service, Gujarat<br><b>Phone:</b> <a href="tel:+917304988179">+91 73049 88179</a><br><b>Email:</b> <a href="mailto:sales03@hiver.co.in">sales03@hiver.co.in</a></p></div>
       <div class="cbox"><h3>Procurement</h3><p><b>Purchase engineer:</b> <a href="tel:+917304985565">+91 73049 85565</a><br><b>Email:</b> <a href="mailto:store@hiver.co.in">store@hiver.co.in</a></p></div>
       <div class="cbox"><h3>Careers</h3><p>Send your CV to <a href="mailto:hrd01@hiver.co.in">hrd01@hiver.co.in</a></p></div></div>
-      <div class="rv" style="margin-top:30px;text-align:center"><a class="btn pri" href="#enquiry">Send an enquiry</a></div></div></section>`;
+      <div class="rv" style="margin-top:30px;text-align:center"><a class="btn pri" href="#enquiry">Send an enquiry</a></div></div></section>${findUs()}`;
 
   pages.enquiry = () => `${hero({ title: "Enquiry", lead: "Tell us what you need to cool. Our team replies with a recommendation and a quote.", crumbs: [["Enquiry"]] })}
     <section class="sec"><div class="wrap two" style="align-items:start"><div class="rv left"><div class="eyebrow">What to include</div><h2>The more detail, the faster the quote</h2>
@@ -319,6 +329,14 @@
 
     // images fade in once loaded (no pop-in)
     $$("#app img[loading=lazy]").forEach(im => { if (im.complete) return; im.classList.add("ld"); const d = () => im.classList.remove("ld"); im.addEventListener("load", d, { once: true }); im.addEventListener("error", d, { once: true }); });
+
+    // contact: switch the map between locations
+    const locs = $$(".loc");
+    if (locs.length) {
+      const pick = n => { const l = LOCS[n]; locs.forEach((x, k) => { x.classList.toggle("on", k === n); x.setAttribute("aria-selected", k === n); });
+        const f = $("#map"); f.src = mapSrc(l); f.title = "Map of " + l.name; $("#map-open").href = dirHref(l); };
+      locs.forEach((el, n) => { el.onclick = e => { if (e.target.closest("a")) return; pick(n); }; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(n); } }; });
+    }
 
     // finder
     const f = $("#finder");
